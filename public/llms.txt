@@ -1,0 +1,29 @@
+# Mohamed Abdelrahman Mohamed — Junior HR Specialist Portfolio
+
+> Official bilingual (English & Arabic RTL) portfolio of Mohamed Abdelrahman Mohamed, a 2025 Management Information Systems (MIS) graduate from Pharaohs Higher Institute in Giza, Egypt (Grade: Good – High), certified in Occupational Health and Safety (HSE), and discharged from Military Service (2025–2026) with Exemplary Conduct. Seeking an entry-level Human Resources position in Giza or Cairo.
+
+## Verified Candidate Profile
+- **Full Name (EN):** Mohamed Abdelrahman Mohamed
+- **Full Name (AR):** محمد عبدالرحمن محمد
+- **Target Roles:** Junior HR Specialist, HR Coordinator, Personnel Administrator, Entry-Level Human Resources
+- **Location:** Giza & Greater Cairo, Egypt
+- **Availability:** Immediate full-time employment
+- **Phone / WhatsApp:** +20 111 096 8855
+- **Email:** mohamed0101618411424@gmail.com
+
+## Public Routes
+- [Overview](https://mohamed-abdelrahman-hr.vercel.app/): Executive summary, candidate dossier, credentials, HR workflows, and recruiter FAQ.
+- [About](https://mohamed-abdelrahman-hr.vercel.app/about): Professional perspective, honest entry-level positioning, and hiring logistics.
+- [Qualifications](https://mohamed-abdelrahman-hr.vercel.app/qualifications): B.Sc. MIS (2025), HSE certificate, military discharge standing, and milestone timeline.
+- [Skills & Readiness](https://mohamed-abdelrahman-hr.vercel.app/skills): Filterable competency groups, language levels, and day-one HR workflow readiness.
+- [Contact & CV Hub](https://mohamed-abdelrahman-hr.vercel.app/contact): Direct phone, WhatsApp, email, and downloadable ATS CVs (PDF & Word).
+- [Arabic Edition — Overview](https://mohamed-abdelrahman-hr.vercel.app/ar): Full RTL Arabic edition (`/ar`, `/ar/about`, `/ar/qualifications`, `/ar/skills`, `/ar/contact`).
+
+## Structured Data, Media & Downloads
+- [Official Studio Portrait (JPG 600x800)](https://mohamed-abdelrahman-hr.vercel.app/images/mohamed-portrait.jpg)
+- [Extended Knowledge Base](https://mohamed-abdelrahman-hr.vercel.app/llms-full.txt)
+- [Machine-Readable JSON Profile](https://mohamed-abdelrahman-hr.vercel.app/api/profile)
+- [English ATS CV (PDF)](https://mohamed-abdelrahman-hr.vercel.app/cv/Mohamed_Abdelrahman_HR_CV_EN.pdf)
+- [Arabic ATS CV (PDF)](https://mohamed-abdelrahman-hr.vercel.app/cv/Mohamed_Abdelrahman_HR_CV_AR.pdf)
+- [English ATS CV (DOCX)](https://mohamed-abdelrahman-hr.vercel.app/cv/Mohamed_Abdelrahman_HR_CV_EN.docx)
+- [Arabic ATS CV (DOCX)](https://mohamed-abdelrahman-hr.vercel.app/cv/Mohamed_Abdelrahman_HR_CV_AR.docx)

@@ -1,0 +1,27 @@
+{
+  "locale": {
+    "label": "English",
+    "switchLabel": "العربية",
+    "switchAria": "Switch to Arabic"
+  },
+  "nav": {
+    "primaryLabel": "Primary navigation",
+    "breadcrumbLabel": "Breadcrumb",
+    "home": "Overview",
+    "about": "About",
+    "qualifications": "Credentials",
+    "skills": "Skills",
+    "contact": "Contact",
+    "downloadCv": "ATS CV (PDF)",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "mobileNavTitle": "Portfolio Navigation"
+  },
+  "accessibility": {
+    "skipToContent": "Skip to main content"
+  },
+  "scroller": {
+    "progressLabel": "Page reading progress",
+    "backToTop": "Back to top"
+  }
+}

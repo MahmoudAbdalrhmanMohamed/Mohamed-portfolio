@@ -1,0 +1,23 @@
+{
+  "name": "mohamed-abdelrahman-hr-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "resux dev",
+    "build": "resux build",
+    "prepare": "resux prepare",
+    "preview": "resux preview",
+    "start": "resux start",
+    "inspect": "resux inspect",
+    "typecheck": "tsc --noEmit",
+    "test:seo": "node scripts/validate-seo.mjs"
+  },
+  "dependencies": {
+    "resuxjs": "latest",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "locale": {
+    "label": "العربية",
+    "switchLabel": "English",
+    "switchAria": "Switch to English"
+  },
+  "nav": {
+    "primaryLabel": "التنقل الرئيسي",
+    "breadcrumbLabel": "مسار التنقل",
+    "home": "نظرة عامة",
+    "about": "نبذة عني",
+    "qualifications": "المؤهلات",
+    "skills": "المهارات",
+    "contact": "تواصل",
+    "downloadCv": "السيرة الذاتية",
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
+    "mobileNavTitle": "التنقل في الموقع"
+  },
+  "accessibility": {
+    "skipToContent": "الانتقال إلى المحتوى الرئيسي"
+  },
+  "scroller": {
+    "progressLabel": "تقدم قراءة الصفحة",
+    "backToTop": "العودة إلى الأعلى"
+  }
+}

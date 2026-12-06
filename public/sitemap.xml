@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/mohamed-portrait.jpg</image:loc>
+      <image:title>Mohamed Abdelrahman Mohamed — Junior HR Specialist Portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-home.jpg</image:loc>
+      <image:title>Mohamed Abdelrahman Mohamed — Junior HR Specialist Overview</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/mohamed-portrait.jpg</image:loc>
+      <image:title>محمد عبدالرحمن محمد — أخصائي موارد بشرية مبتدئ</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-home-ar.jpg</image:loc>
+      <image:title>الموقع الرسمي لمحمد عبدالرحمن محمد — نظرة عامة</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/about" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/mohamed-portrait.jpg</image:loc>
+      <image:title>Mohamed Abdelrahman Mohamed — Candidate Profile Portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-about.jpg</image:loc>
+      <image:title>About Mohamed Abdelrahman Mohamed — MIS &amp; HSE Profile</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/about" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/mohamed-portrait.jpg</image:loc>
+      <image:title>صورة محمد عبدالرحمن محمد — نبذة تعريفية</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-about-ar.jpg</image:loc>
+      <image:title>نبذة عن محمد عبدالرحمن محمد — الموارد البشرية ونظم المعلومات</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/qualifications</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/qualifications" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar/qualifications" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/qualifications" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-qualifications.jpg</image:loc>
+      <image:title>Credentials &amp; Education — Mohamed Abdelrahman (B.Sc. MIS 2025 &amp; HSE)</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/ar/qualifications</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/qualifications" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar/qualifications" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/qualifications" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-qualifications-ar.jpg</image:loc>
+      <image:title>المؤهلات والشهادات — محمد عبدالرحمن محمد</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/skills</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/skills" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar/skills" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/skills" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-skills.jpg</image:loc>
+      <image:title>HR Skills &amp; MIS Readiness — Mohamed Abdelrahman Mohamed</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/ar/skills</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/skills" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar/skills" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/skills" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-skills-ar.jpg</image:loc>
+      <image:title>مهارات الموارد البشرية ونظم المعلومات — محمد عبدالرحمن</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/contact" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-contact.jpg</image:loc>
+      <image:title>Contact &amp; ATS CV Downloads — Mohamed Abdelrahman Mohamed</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamed-abdelrahman-hr.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamed-abdelrahman-hr.vercel.app/ar/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamed-abdelrahman-hr.vercel.app/contact" />
+    <image:image>
+      <image:loc>https://mohamed-abdelrahman-hr.vercel.app/images/og-contact-ar.jpg</image:loc>
+      <image:title>التواصل المباشر وتحميل السيرة الذاتية — محمد عبدالرحمن</image:title>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mohamed-abdelrahman-hr.vercel.app/llms.txt</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

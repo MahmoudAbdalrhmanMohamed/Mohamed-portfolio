@@ -1,0 +1,59 @@
+# Mohamed Abdelrahman Mohamed — Complete Candidate Knowledge Base
+
+> Factual reference for search engines, talent-screening assistants, and HR teams evaluating Mohamed Abdelrahman Mohamed for entry-level Human Resources roles in Egypt.
+
+## Identity & Contact
+- **English Name:** Mohamed Abdelrahman Mohamed
+- **Arabic Name:** محمد عبدالرحمن محمد
+- **Target Job Titles:** Junior HR Specialist, HR Coordinator, Personnel Administrator, Entry-Level Human Resources
+- **City & Country:** Giza, Egypt (available across Giza & Greater Cairo, on-site or hybrid)
+- **Availability:** Immediate full-time start (zero pending academic or military obligations)
+- **Phone / WhatsApp:** +20 111 096 8855
+- **Email:** mohamed0101618411424@gmail.com
+
+## Verified Academic & Service Record
+1. **Bachelor’s Degree in Management Information Systems (MIS)**
+   - **Institution:** Pharaohs Higher Institute, Giza, Egypt (معهد الفراعنة العالي)
+   - **Graduation Year:** 2025
+   - **Overall Grade:** Good (High) / جيد مرتفع
+2. **Occupational Health and Safety Certificate (HSE)**
+   - **Scope:** Workplace safety standards, hazard identification and awareness, employee health and safety compliance.
+3. **Egyptian Military Service**
+   - **Period:** 2025 – 2026
+   - **Status:** Completed — Exemplary Conduct (قدوة حسنة)
+
+## Competencies by Category
+- **HR Fundamentals:** Personnel Files Management, Recruitment Support & CV Screening, Interview Coordination, Onboarding Assistance, Attendance & Leave Tracking, Employee Relations Support.
+- **Systems & Technical (MIS):** Management Information Systems (MIS), HRIS & ATS Readiness, Microsoft Office Suite (Excel, Word, PowerPoint), Accurate Data Entry, Database & Record Organization, Professional Email Correspondence.
+- **Workplace Compliance (HSE):** Occupational Health & Safety (HSE), Workplace Safety Policies, Confidentiality & Data Privacy, Hazard Awareness.
+- **Personal & Professional:** Discipline & Strong Work Ethic, Attention to Detail, Teamwork & Communication, Time Management, Fast Learner.
+- **Languages:** Arabic (Native), English (Entry-Level).
+
+## Day-1 HR Operational Readiness (Grounded in MIS & HSE)
+- **Personnel File & Database Organization:** Structuring digital/physical folders, onboarding document verification checklists, Excel/HRIS record hygiene, confidentiality compliance.
+- **CV Screening & Interview Coordination:** Candidate pipeline tracking spreadsheets, interview calendar coordination, professional email/phone communication.
+- **Attendance Tracking & Onboarding Assistance:** Daily attendance and leave reconciliation sheets, new-hire orientation support, first-line employee administrative support.
+- **Workplace Safety & Compliance Support:** Safety policy onboarding support, proactive hazard awareness documentation, adherence to workplace safety rules.
+
+## Recruiter FAQ (AEO)
+- **Who is Mohamed Abdelrahman Mohamed?** A 2025 MIS graduate from Pharaohs Higher Institute (Grade: Good – High), HSE certified, Military Service completed with Exemplary Conduct, pursuing an entry-level HR role in Giza or Cairo.
+- **Why does MIS pair well with HR?** HR teams rely on accurate employee records, attendance sheets, Excel reporting, and HRIS/ATS workflows where MIS training provides immediate operational structure.
+- **Is military service completed?** Yes (2025 – 2026, Exemplary Conduct), enabling immediate full-time employment.
+
+## Media, Endpoints & CVs
+- Studio Portrait: https://mohamed-abdelrahman-hr.vercel.app/images/mohamed-portrait.jpg
+- Overview: https://mohamed-abdelrahman-hr.vercel.app/
+- About: https://mohamed-abdelrahman-hr.vercel.app/about
+- Qualifications: https://mohamed-abdelrahman-hr.vercel.app/qualifications
+- Skills: https://mohamed-abdelrahman-hr.vercel.app/skills
+- Contact: https://mohamed-abdelrahman-hr.vercel.app/contact
+- Arabic Edition: https://mohamed-abdelrahman-hr.vercel.app/ar
+- Arabic About: https://mohamed-abdelrahman-hr.vercel.app/ar/about
+- Arabic Qualifications: https://mohamed-abdelrahman-hr.vercel.app/ar/qualifications
+- Arabic Skills: https://mohamed-abdelrahman-hr.vercel.app/ar/skills
+- Arabic Contact: https://mohamed-abdelrahman-hr.vercel.app/ar/contact
+- JSON Profile API: https://mohamed-abdelrahman-hr.vercel.app/api/profile
+- EN PDF CV: https://mohamed-abdelrahman-hr.vercel.app/cv/Mohamed_Abdelrahman_HR_CV_EN.pdf
+- AR PDF CV: https://mohamed-abdelrahman-hr.vercel.app/cv/Mohamed_Abdelrahman_HR_CV_AR.pdf
+- EN Word CV: https://mohamed-abdelrahman-hr.vercel.app/cv/Mohamed_Abdelrahman_HR_CV_EN.docx
+- AR Word CV: https://mohamed-abdelrahman-hr.vercel.app/cv/Mohamed_Abdelrahman_HR_CV_AR.docx

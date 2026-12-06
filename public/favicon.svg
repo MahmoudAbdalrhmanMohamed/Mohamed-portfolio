@@ -1,0 +1,15 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="favicon-title favicon-desc">
+  <title id="favicon-title">Mohamed Abdelrahman Mohamed Monogram</title>
+  <desc id="favicon-desc">Editorial monogram MA in deep Nile forest green and warm brass.</desc>
+  <defs>
+    <linearGradient id="bg-nile" x1="8" y1="6" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#19523E"/>
+      <stop offset="1" stop-color="#0D2E22"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="url(#bg-nile)"/>
+  <rect x="7" y="7" width="82" height="82" rx="19" stroke="#C8924C" stroke-opacity="0.32" stroke-width="1.5"/>
+  <path d="M22 66V30H28.5L40 50.5L51.5 30H58V66H51.5V41.5L41.8 58.5H38.2L28.5 41.5V66H22Z" fill="#F8F7F4"/>
+  <path d="M62.5 66L71 30H77.5L86 66H79.4L77.7 57.5H70.8L69.1 66H62.5ZM71.8 52H76.7L74.25 39.2L71.8 52Z" fill="#F8F7F4"/>
+  <circle cx="74.25" cy="21" r="4" fill="#C8924C"/>
+</svg>
