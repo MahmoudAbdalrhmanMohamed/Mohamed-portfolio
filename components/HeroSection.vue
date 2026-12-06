@@ -102,18 +102,7 @@ async function copyEmail() {
       <aside class="dossier-card" :aria-label="content.hero.dossierLabel">
         <div class="dossier-head ink-surface">
           <div class="dossier-id">
-            <span class="dossier-portrait-frame">
-              <img
-                :src="content.portraitUrl"
-                :alt="content.portraitAlt"
-                width="600"
-                height="800"
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-                class="dossier-portrait-img"
-              >
-            </span>
+            <DossierPortrait :src="content.portraitUrl" :alt="content.portraitAlt" />
             <div>
               <div class="dossier-eyebrow">{{ content.hero.dossierLabel }}</div>
               <h2 class="dossier-title">{{ content.hero.dossierTitle }}</h2>

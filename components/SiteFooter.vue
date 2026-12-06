@@ -34,7 +34,7 @@ function selectFooterRoute(key: RouteKey) {
       <div class="footer-grid">
         <div>
           <div class="brand-link">
-            <span class="brand-monogram" aria-hidden="true">{{ content.monogram }}</span>
+            <BrandLogo loading="lazy" />
             <div class="brand-copy">
               <span class="brand-name" style="color: var(--text-on-ink)">{{ content.name }}</span>
               <span class="brand-role" style="color: var(--text-on-ink-muted)">{{ content.role }}</span>
@@ -89,12 +89,6 @@ function selectFooterRoute(key: RouteKey) {
               <a :href="`mailto:${content.email}`">
                 <UiIcon name="mail" size="15" />
                 <span dir="ltr" style="overflow-wrap: break-word">{{ content.email }}</span>
-              </a>
-            </li>
-            <li>
-              <a href="/api/profile" target="_blank" rel="noopener noreferrer">
-                <UiIcon name="database" size="15" />
-                <span>JSON Profile API</span>
               </a>
             </li>
           </ul>

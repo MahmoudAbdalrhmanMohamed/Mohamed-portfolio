@@ -410,19 +410,7 @@ export function buildPageHead(
       { name: 'twitter:image', content: ogImageUrl },
       { name: 'twitter:image:alt', content: routeMeta.ogImageAlt }
     ],
-    link: [
-      ...fontPreloads,
-      ...(routeKey === 'home' || routeKey === 'about'
-        ? [
-            {
-              rel: 'preload',
-              as: 'image',
-              href: content.portraitUrl,
-              fetchpriority: 'high'
-            }
-          ]
-        : [])
-    ],
+    link: fontPreloads,
     script: [
       {
         key: 'portfolio-schema-graph',

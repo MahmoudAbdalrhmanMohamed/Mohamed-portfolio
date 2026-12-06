@@ -356,21 +356,26 @@ svg {
   padding: 0.25rem 0;
 }
 
-.brand-monogram {
+.brand-logo-frame {
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: linear-gradient(155deg, #19523e 0%, #0d2e22 100%);
-  border: 1px solid rgba(200, 146, 76, 0.35);
-  color: var(--text-on-ink);
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1.5px solid rgba(200, 146, 76, 0.5);
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
   box-shadow: var(--shadow-xs);
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
 }
 
 .brand-copy {

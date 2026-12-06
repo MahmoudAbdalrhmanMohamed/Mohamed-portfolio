@@ -79,7 +79,7 @@ function handleNavSelect(key: RouteKey) {
         :aria-label="content.name"
         @click="handleNavSelect('home')"
       >
-        <span class="brand-monogram" aria-hidden="true">{{ content.monogram }}</span>
+        <BrandLogo loading="eager" />
         <span class="brand-copy">
           <span class="brand-name">{{ content.shortName }}</span>
           <span class="brand-role">{{ content.role }}</span>

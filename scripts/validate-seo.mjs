@@ -27,10 +27,20 @@ function extractTags(html, regex) {
   return [...html.matchAll(regex)].map((m) => m[0])
 }
 
+function decodeHtmlAttr(value) {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+}
+
 function getAttr(tag, name) {
   const re = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i')
   const match = re.exec(tag)
-  return match ? (match[1] ?? match[2] ?? match[3] ?? '') : null
+  if (!match) return null
+  return decodeHtmlAttr(match[1] ?? match[2] ?? match[3] ?? '')
 }
 
 function getTitle(html) {
@@ -192,15 +202,40 @@ async function runAudit(baseUrl) {
 
       if (route === '/' || route === '/about') {
         const imgTags = extractTags(bodyHtml, /<img\b[^>]*>/gi)
-        const portraitTag = imgTags.find((tag) => (getAttr(tag, 'src') || '').includes('/images/mohamed-portrait.jpg'))
+        const portraitTag = imgTags.find((tag) => {
+          const src = getAttr(tag, 'src') || ''
+          return decodeURIComponent(src).includes('/images/mohamed-portrait.jpg')
+        })
         assert(portraitTag, `Missing rendered portrait <img> on ${urlPath}`)
+        assert(
+          getAttr(portraitTag, 'data-resux-media') === 'img',
+          `Portrait on ${urlPath} must render via <ResuxImg>`
+        )
         assert((getAttr(portraitTag, 'alt') || '').trim().length > 10, `Portrait alt text missing or too short on ${urlPath}`)
         assert(getAttr(portraitTag, 'width') && getAttr(portraitTag, 'height'), `Portrait missing width/height on ${urlPath}`)
-        const hasPortraitPreload = links.some(
-          (l) => getAttr(l, 'rel') === 'preload' && getAttr(l, 'as') === 'image' && (getAttr(l, 'href') || '').includes('/images/mohamed-portrait.jpg')
-        )
+        const portraitSrc = getAttr(portraitTag, 'src') || ''
+        const portraitFetchRes = await fetch(`${baseUrl}${portraitSrc}`)
+        assert(portraitFetchRes.status === 200, `Failed to fetch <ResuxImg> portrait ${portraitSrc}: status ${portraitFetchRes.status}`)
+        const hasPortraitPreload = links.some((l) => {
+          if (getAttr(l, 'rel') !== 'preload' || getAttr(l, 'as') !== 'image') return false
+          const href = decodeURIComponent(getAttr(l, 'href') || '')
+          const imagesrcset = decodeURIComponent(getAttr(l, 'imagesrcset') || '')
+          return href.includes('mohamed-portrait.jpg') || imagesrcset.includes('mohamed-portrait.jpg')
+        })
         assert(hasPortraitPreload, `Missing portrait preload <link> on ${urlPath}`)
       }
+
+      const footerMatch = /<footer\b[\s\S]*?<\/footer>/i.exec(bodyHtml)
+      assert(footerMatch, `Missing <footer> on ${urlPath}`)
+      assert(!footerMatch[0].includes('/api/profile'), `Footer on ${urlPath} must not link to /api/profile`)
+      const brandLogoImg = extractTags(bodyHtml, /<img\b[^>]*>/gi).find((tag) => {
+        const src = getAttr(tag, 'src') || ''
+        return decodeURIComponent(src).includes('mohamed-logo.jpg')
+      })
+      assert(
+        brandLogoImg && getAttr(brandLogoImg, 'data-resux-media') === 'img',
+        `Header/footer brand logo on ${urlPath} must use <ResuxImg> portrait image`
+      )
 
       const renderedFaqCount = (bodyHtml.match(/class="[^"]*\bfaq-card\b[^"]*"/gi) || []).length
       assert(renderedFaqCount >= 3, `Expected visible .faq-card AEO items on ${urlPath}, found ${renderedFaqCount}`)
@@ -273,7 +308,11 @@ async function runAudit(baseUrl) {
     '/llms.txt',
     '/llms-full.txt',
     '/api/profile',
-    '/favicon.svg',
+    '/favicon.ico',
+    '/favicon-32x32.png',
+    '/favicon-192x192.png',
+    '/apple-touch-icon.png',
+    '/images/mohamed-logo.jpg',
     '/images/mohamed-portrait.jpg',
     '/cv/Mohamed_Abdelrahman_HR_CV_EN.pdf',
     '/cv/Mohamed_Abdelrahman_HR_CV_AR.pdf',

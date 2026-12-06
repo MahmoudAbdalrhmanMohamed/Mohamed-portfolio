@@ -61,18 +61,7 @@ useHead(buildPageHead(content.value, 'about', siteUrl))
         <aside class="dossier-card" data-reveal="visible">
           <div class="dossier-head ink-surface">
             <div class="dossier-id">
-              <span class="dossier-portrait-frame">
-                <img
-                  :src="content.portraitUrl"
-                  :alt="content.portraitAlt"
-                  width="600"
-                  height="800"
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                  class="dossier-portrait-img"
-                >
-              </span>
+              <DossierPortrait :src="content.portraitUrl" :alt="content.portraitAlt" />
               <div>
                 <div class="dossier-eyebrow">{{ content.aboutPage.readinessChecksTitle }}</div>
                 <h2 class="dossier-title">{{ content.name }}</h2>

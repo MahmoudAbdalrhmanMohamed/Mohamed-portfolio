@@ -101,7 +101,10 @@ export default defineResuxConfig({
         { name: 'theme-color', content: '#144534' }
       ],
       link: [
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192x192.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
       ]
     }
   },
@@ -110,7 +113,13 @@ export default defineResuxConfig({
     public: {
       siteUrl:
         (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
-          ?.NUXT_PUBLIC_SITE_URL || 'https://mohamed-abdelrahman-hr.vercel.app'
+          ?.NUXT_PUBLIC_SITE_URL || 'https://mohamed-abdelrahman-hr.vercel.app',
+      image: {
+        format: 'webp',
+        quality: 86,
+        cache: '30d',
+        densities: [1, 2]
+      }
     }
   },
   nitro: {
