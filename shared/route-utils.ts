@@ -1,6 +1,5 @@
 import type { Locale, RouteKey } from '../data/profile'
 
-export const PORTFOLIO_ROUTE_KEY = 'portfolio-route'
 export const PORTFOLIO_TOAST_KEY = 'portfolio-toast-message'
 
 /** Normalizes any locale value to a supported portfolio locale. */

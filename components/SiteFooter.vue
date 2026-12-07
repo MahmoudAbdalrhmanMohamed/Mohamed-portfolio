@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import type { RouteKey } from '../data/profile'
 import {
-  PORTFOLIO_ROUTE_KEY,
   getProfileContent,
   normalizePortfolioLocale
 } from '../composables/usePortfolioI18n'
 
 const { locale, localePath } = useI18n()
 const currentLocale = computed(() => normalizePortfolioLocale(locale.value))
-const activeRouteKey = useGlobalState<RouteKey>(PORTFOLIO_ROUTE_KEY, () => 'home')
 const content = computed(() => getProfileContent(currentLocale.value))
 
 const footerNavItems = computed(() => [
@@ -22,10 +20,6 @@ const footerNavItems = computed(() => [
   { key: 'skills' as RouteKey, label: content.value.nav.skills, to: localePath('/skills') },
   { key: 'contact' as RouteKey, label: content.value.nav.contact, to: localePath('/contact') }
 ])
-
-function selectFooterRoute(key: RouteKey) {
-  activeRouteKey.value = key
-}
 </script>
 
 <template>
@@ -50,7 +44,6 @@ function selectFooterRoute(key: RouteKey) {
               <ResuxLink
                 :to="item.to"
                 :view-transition="true"
-                @click="selectFooterRoute(item.key)"
               >
                 {{ item.label }}
               </ResuxLink>

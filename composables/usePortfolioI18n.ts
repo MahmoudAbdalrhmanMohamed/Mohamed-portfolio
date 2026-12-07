@@ -1,7 +1,6 @@
 import { PROFILE_DATA, type Locale, type ProfileContent } from '../data/profile'
 
 export {
-  PORTFOLIO_ROUTE_KEY,
   PORTFOLIO_TOAST_KEY,
   normalizePortfolioLocale,
   resolveLocaleFromPath,

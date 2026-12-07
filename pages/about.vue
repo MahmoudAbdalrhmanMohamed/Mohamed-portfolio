@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import type { RouteKey } from '../data/profile'
 import { SITE_URL, buildPageHead } from '../shared/seo'
 import {
-  PORTFOLIO_ROUTE_KEY,
   getProfileContent,
   normalizePortfolioLocale
 } from '../composables/usePortfolioI18n'
 
 const { locale, localePath } = useI18n()
-const activeRouteKey = useGlobalState<RouteKey>(PORTFOLIO_ROUTE_KEY, () => 'about')
-activeRouteKey.value = 'about'
 
 const currentLocale = computed(() => normalizePortfolioLocale(locale.value))
 const content = computed(() => getProfileContent(currentLocale.value))

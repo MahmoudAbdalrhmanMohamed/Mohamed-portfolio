@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { RouteKey } from '../data/profile'
 import {
-  PORTFOLIO_ROUTE_KEY,
   getProfileContent,
   normalizePortfolioLocale,
   resolveRouteKeyFromPath
@@ -9,9 +8,7 @@ import {
 
 const route = useRoute()
 const { locale, localePath, switchLocalePath, t } = useI18n()
-const activeRouteKey = useGlobalState<RouteKey>(PORTFOLIO_ROUTE_KEY, () =>
-  resolveRouteKeyFromPath(route?.path)
-)
+const activeRouteKey = ref<RouteKey>(resolveRouteKeyFromPath(route?.path))
 const mobileMenuOpen = ref(false)
 
 const currentLocale = computed(() => normalizePortfolioLocale(locale.value))
@@ -56,6 +53,9 @@ const navItems = computed(() => [
 ])
 
 function toggleMobileMenu() {
+  if (typeof window !== 'undefined') {
+    activeRouteKey.value = resolveRouteKeyFromPath(window.location.pathname)
+  }
   mobileMenuOpen.value = !mobileMenuOpen.value
 }
 

@@ -1,49 +1,59 @@
 import {
-  PORTFOLIO_ROUTE_KEY,
   resolveLocaleFromPath,
   resolveRouteKeyFromPath
 } from '~/shared/route-utils'
-
-interface ResuxClientWindow extends Window {
-  __RESUX__?: {
-    globalState?: Record<string, unknown>
-  }
-  __RESUX_GLOBAL_STATE_REFS__?: Record<string, { value: unknown }>
-}
 
 let lastRouteUrl =
   typeof window !== 'undefined'
     ? `${window.location.pathname}${window.location.search}`
     : '/'
+let hasMountedEnhancement = false
 
 /**
- * Resumable page-scroller and progressive reveal enhancement.
+ * Resumable page-scroller, header active-route sync, and progressive reveal enhancement.
  * Attaches via `<ClientEnhance name="page-scroller" trigger="page-load">`,
+ * keeps desktop and mobile header navigation active states synchronized across Resux SPA swaps,
  * tracks reading scroll progress, reveals the floating Back-to-Top control,
- * observes [data-reveal] sections, and synchronizes mobile drawer/route state.
+ * and orchestrates smooth below-the-fold scroll reveals and route entrance animations.
  */
 export default defineClientEnhancement('page-scroller', (target) => {
   if (typeof window === 'undefined' || typeof document === 'undefined') {
     return
   }
 
-  const clientWindow = window as ResuxClientWindow
   let rafId = 0
   let pendingKeyboardFocusReset = false
   let revealObserver: IntersectionObserver | null = null
 
-  function syncLocaleAndRouteState() {
-    const pathname = window.location.pathname
-    const routeKey = resolveRouteKeyFromPath(pathname)
+  function syncHeaderActiveLinks(pathnameOverride?: string) {
+    const targetRouteKey = resolveRouteKeyFromPath(
+      pathnameOverride ?? window.location.pathname
+    )
+    const navAnchors = document.querySelectorAll<HTMLAnchorElement>(
+      '.desktop-nav .nav-link[href], .mobile-drawer-nav .mobile-nav-item[href]'
+    )
+    for (const anchor of navAnchors) {
+      let anchorRouteKey = 'home'
+      try {
+        const parsed = new URL(anchor.href, window.location.origin)
+        anchorRouteKey = resolveRouteKeyFromPath(parsed.pathname)
+      } catch {
+        continue
+      }
+      const isCurrent = anchorRouteKey === targetRouteKey
+      if (isCurrent) {
+        anchor.setAttribute('aria-current', 'page')
+        anchor.classList.add('is-active')
+      } else {
+        anchor.removeAttribute('aria-current')
+        anchor.classList.remove('is-active')
+      }
+    }
+  }
 
-    const globalRefs = clientWindow.__RESUX_GLOBAL_STATE_REFS__
-    if (globalRefs?.[PORTFOLIO_ROUTE_KEY]) {
-      globalRefs[PORTFOLIO_ROUTE_KEY].value = routeKey
-    }
-    const runtimeState = clientWindow.__RESUX__?.globalState
-    if (runtimeState) {
-      runtimeState[PORTFOLIO_ROUTE_KEY] = routeKey
-    }
+  function syncLocaleAndRouteState(pathnameOverride?: string) {
+    const pathname = pathnameOverride ?? window.location.pathname
+    syncHeaderActiveLinks(pathname)
 
     const locale = resolveLocaleFromPath(pathname)
     const targetLang = locale === 'ar' ? 'ar-EG' : 'en'
@@ -53,14 +63,14 @@ export default defineClientEnhancement('page-scroller', (target) => {
     if (docEl.dir !== targetDir) docEl.dir = targetDir
   }
 
-  function revealPendingInViewport() {
+  function revealPendingInViewport(forceAll = false) {
     const pendingNodes = document.querySelectorAll<HTMLElement>(
       '[data-reveal="pending"]'
     )
     if (pendingNodes.length === 0) return
-    const thresholdY = (window.innerHeight || 900) * 0.98
+    const thresholdY = (window.innerHeight || 900) * 1.04
     for (const node of pendingNodes) {
-      if (node.getBoundingClientRect().top <= thresholdY) {
+      if (forceAll || node.getBoundingClientRect().top <= thresholdY) {
         node.dataset.reveal = 'visible'
         revealObserver?.unobserve(node)
       }
@@ -102,7 +112,8 @@ export default defineClientEnhancement('page-scroller', (target) => {
       mainContent?.focus({ preventScroll: true })
     }
 
-    revealPendingInViewport()
+    const nearBottom = maxScroll > 0 && scrollY >= maxScroll - 8
+    revealPendingInViewport(nearBottom)
   }
 
   function scheduleScrollMetrics() {
@@ -110,12 +121,72 @@ export default defineClientEnhancement('page-scroller', (target) => {
     rafId = window.requestAnimationFrame(updateScrollMetrics)
   }
 
+  function triggerRouteEntranceAnimation() {
+    if (typeof document.startViewTransition === 'function') return
+    const reducedMotion = Boolean(
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    )
+    if (reducedMotion) return
+    const pageRoot = document.querySelector<HTMLElement>(
+      '#main-content [data-rx-page] > *'
+    )
+    if (!pageRoot) return
+    pageRoot.classList.remove('page-stage-enter')
+    // Force style recalc only when restarting fallback route entrance keyframe on swap
+    void pageRoot.offsetWidth
+    pageRoot.classList.add('page-stage-enter')
+    pageRoot.addEventListener(
+      'animationend',
+      () => pageRoot.classList.remove('page-stage-enter'),
+      { once: true }
+    )
+  }
+
+  function assignRevealStagger(el: HTMLElement) {
+    const parent = el.parentElement
+    if (!parent) return
+    if (
+      parent.classList.contains('grid-2') ||
+      parent.classList.contains('grid-3') ||
+      parent.classList.contains('timeline-track') ||
+      parent.classList.contains('faq-stack')
+    ) {
+      const index = Array.prototype.indexOf.call(parent.children, el)
+      if (index > 0) {
+        const delayMs = Math.min(index % 4, 3) * 70
+        el.style.setProperty('--reveal-delay', `${delayMs}ms`)
+      }
+    }
+  }
+
   function setupRevealObserver() {
     revealObserver?.disconnect()
     revealObserver = null
 
-    if (!('IntersectionObserver' in window)) return
+    const reducedMotion = Boolean(
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    )
+    const revealNodes = document.querySelectorAll<HTMLElement>('[data-reveal]')
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      document.documentElement.classList.remove('has-reveal-observer')
+      for (const el of revealNodes) {
+        el.dataset.reveal = 'visible'
+      }
+      return
+    }
+
     document.documentElement.classList.add('has-reveal-observer')
+
+    const foldThreshold = (window.innerHeight || 900) * 0.94
+    for (const el of revealNodes) {
+      assignRevealStagger(el)
+      const rect = el.getBoundingClientRect()
+      if (rect.top >= foldThreshold) {
+        el.dataset.reveal = 'pending'
+      } else {
+        el.dataset.reveal = 'visible'
+      }
+    }
 
     revealObserver = new IntersectionObserver(
       (entries) => {
@@ -126,13 +197,13 @@ export default defineClientEnhancement('page-scroller', (target) => {
           revealObserver?.unobserve(el)
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
     )
 
-    const revealTargets = document.querySelectorAll<HTMLElement>(
+    const pendingTargets = document.querySelectorAll<HTMLElement>(
       '[data-reveal="pending"]'
     )
-    for (const el of revealTargets) {
+    for (const el of pendingTargets) {
       revealObserver.observe(el)
     }
     revealPendingInViewport()
@@ -147,6 +218,37 @@ export default defineClientEnhancement('page-scroller', (target) => {
 
   function onTargetClick(event: Event) {
     const origin = event.target as Element | null
+    if (origin?.closest('.mobile-menu-trigger')) {
+      window.requestAnimationFrame(() => {
+        syncHeaderActiveLinks()
+      })
+      return
+    }
+
+    const clickedAnchor = origin?.closest<HTMLAnchorElement>('a[href]')
+    if (
+      clickedAnchor &&
+      !clickedAnchor.hasAttribute('download') &&
+      !clickedAnchor.target
+    ) {
+      try {
+        const parsed = new URL(clickedAnchor.href, window.location.origin)
+        const rawHref = clickedAnchor.getAttribute('href') || ''
+        if (
+          parsed.origin === window.location.origin &&
+          !rawHref.startsWith('#') &&
+          !parsed.pathname.startsWith('/api/') &&
+          !parsed.pathname.startsWith('/cv/') &&
+          resolveLocaleFromPath(parsed.pathname) ===
+            resolveLocaleFromPath(window.location.pathname)
+        ) {
+          syncHeaderActiveLinks(parsed.pathname)
+        }
+      } catch {
+        // Ignore malformed URLs
+      }
+    }
+
     if (origin?.closest('#mobile-nav-drawer a[href]')) {
       closeOpenMobileDrawer()
       return
@@ -182,28 +284,38 @@ export default defineClientEnhancement('page-scroller', (target) => {
     closeOpenMobileDrawer()
     syncLocaleAndRouteState()
     setupRevealObserver()
+    triggerRouteEntranceAnimation()
     scheduleScrollMetrics()
   }
 
   function onPageFinish() {
     const currentUrl = `${window.location.pathname}${window.location.search}`
-    if (currentUrl !== lastRouteUrl) {
+    const routeChanged = currentUrl !== lastRouteUrl
+    if (routeChanged) {
       lastRouteUrl = currentUrl
       closeOpenMobileDrawer()
     }
     syncLocaleAndRouteState()
     setupRevealObserver()
+    if (routeChanged) {
+      triggerRouteEntranceAnimation()
+    }
     scheduleScrollMetrics()
   }
 
   const initialUrl = `${window.location.pathname}${window.location.search}`
+  const mountedAfterSwap = hasMountedEnhancement && initialUrl !== lastRouteUrl
   if (initialUrl !== lastRouteUrl) {
     lastRouteUrl = initialUrl
     closeOpenMobileDrawer()
   }
+  hasMountedEnhancement = true
 
   syncLocaleAndRouteState()
   setupRevealObserver()
+  if (mountedAfterSwap) {
+    triggerRouteEntranceAnimation()
+  }
   scheduleScrollMetrics()
 
   target.addEventListener('click', onTargetClick)
