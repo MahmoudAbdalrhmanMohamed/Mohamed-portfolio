@@ -1,6 +1,7 @@
 import {
   resolveLocaleFromPath,
-  resolveRouteKeyFromPath
+  resolveRouteKeyFromPath,
+  resolveSwitchLocaleHref
 } from '~/shared/route-utils'
 
 let lastRouteUrl =
@@ -26,9 +27,8 @@ export default defineClientEnhancement('page-scroller', (target) => {
   let revealObserver: IntersectionObserver | null = null
 
   function syncHeaderActiveLinks(pathnameOverride?: string) {
-    const targetRouteKey = resolveRouteKeyFromPath(
-      pathnameOverride ?? window.location.pathname
-    )
+    const activePathname = pathnameOverride ?? window.location.pathname
+    const targetRouteKey = resolveRouteKeyFromPath(activePathname)
     const navAnchors = document.querySelectorAll<HTMLAnchorElement>(
       '.desktop-nav .nav-link[href], .mobile-drawer-nav .mobile-nav-item[href]'
     )
@@ -48,6 +48,13 @@ export default defineClientEnhancement('page-scroller', (target) => {
         anchor.removeAttribute('aria-current')
         anchor.classList.remove('is-active')
       }
+    }
+
+    const switchHref = resolveSwitchLocaleHref(activePathname)
+    for (const toggle of document.querySelectorAll<HTMLAnchorElement>(
+      '.lang-toggle-btn[href]'
+    )) {
+      toggle.setAttribute('href', switchHref)
     }
   }
 

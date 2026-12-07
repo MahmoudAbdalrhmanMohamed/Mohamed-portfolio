@@ -320,26 +320,6 @@ export function buildPageHead(
   const ogImageUrl = `${base}${routeMeta.ogImage}`
   const inLanguage = content.lang === 'ar' ? 'ar-EG' : 'en'
 
-  const fontPreloads =
-    content.lang === 'ar'
-      ? [
-          {
-            rel: 'preload',
-            as: 'font',
-            type: 'font/woff2',
-            href: '/fonts/cairo-arabic-wght-normal.woff2',
-            crossorigin: 'anonymous'
-          },
-          {
-            rel: 'preload',
-            as: 'font',
-            type: 'font/woff2',
-            href: '/fonts/cairo-latin-wght-normal.woff2',
-            crossorigin: 'anonymous'
-          }
-        ]
-      : []
-
   const jsonLdGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -410,7 +390,6 @@ export function buildPageHead(
       { name: 'twitter:image', content: ogImageUrl },
       { name: 'twitter:image:alt', content: routeMeta.ogImageAlt }
     ],
-    link: fontPreloads,
     script: [
       {
         key: 'portfolio-schema-graph',

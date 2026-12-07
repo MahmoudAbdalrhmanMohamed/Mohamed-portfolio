@@ -28,3 +28,22 @@ export function resolveRouteKeyFromPath(pathname: string | undefined): RouteKey 
   if (basePath === '/contact') return 'contact'
   return 'home'
 }
+
+const ROUTE_PATH_MAP: Record<RouteKey, string> = {
+  home: '/',
+  about: '/about',
+  qualifications: '/qualifications',
+  skills: '/skills',
+  contact: '/contact'
+}
+
+/** Resolves the counterpart locale path for any current pathname. */
+export function resolveSwitchLocaleHref(pathname: string | undefined): string {
+  const currentLocale = resolveLocaleFromPath(pathname)
+  const routeKey = resolveRouteKeyFromPath(pathname)
+  const basePath = ROUTE_PATH_MAP[routeKey]
+  if (currentLocale === 'ar') {
+    return basePath
+  }
+  return basePath === '/' ? '/ar' : `/ar${basePath}`
+}
